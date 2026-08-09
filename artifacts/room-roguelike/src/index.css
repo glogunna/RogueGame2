@@ -82,14 +82,23 @@
   background: var(--floor);
 }
 
-.map-item {
+.map-item,
+.map-item--sheet {
   position: absolute;
-  width: 24px;
-  height: 24px;
+  width: 52px;
+  height: 52px;
   pointer-events: none;
-  top: 8px;
-  left: 8px;
+  top: 6px;
+  left: 6px;
   image-rendering: pixelated;
+  background-size: cover;
+  background-position: center;
+}
+
+.map-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .map-tile--fog {
@@ -276,11 +285,18 @@
 }
 
 .map-editor__tile img,
-.map-editor__tile-fallback {
+.map-editor__tile-fallback,
+.map-editor__tile-sheet {
   width: 48px;
   height: 48px;
   border-radius: 10px;
   object-fit: cover;
+}
+
+.map-editor__tile-sheet {
+  background-repeat: no-repeat;
+  background-position: center;
+  image-rendering: pixelated;
 }
 
 .map-editor__tile span {
@@ -311,19 +327,21 @@
 .player {
   position: absolute;
   z-index: 5;
-  width: 160px;
+  width: 192px;
   height: 160px;
-  margin: -80px 0 0 -80px;
+  margin: -80px 0 0 -96px;
   pointer-events: none;
   will-change: left, top;
+  overflow: hidden;
 }
 
 .player-sprite {
   display: block;
-  width: 160px;
+  width: 192px;
   height: 160px;
   image-rendering: pixelated;
   object-fit: contain;
+  background-color: transparent;
 }
 
 .dpad {
@@ -336,6 +354,50 @@
   height: 168px;
   touch-action: none;
   user-select: none;
+}
+
+.stamina-panel {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 15;
+  width: 160px;
+  padding: 10px;
+  background: rgba(12, 13, 17, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  color: #e5e7eb;
+  font-family: 'Courier New', monospace;
+  font-size: 0.76rem;
+}
+
+.stamina-panel__label {
+  margin-bottom: 6px;
+  color: #cbd5e1;
+}
+
+.stamina-panel__bar {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.stamina-panel__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8 0%, #0ea5e9 100%);
+  transition: width 120ms ease;
+}
+
+.stamina-panel__value {
+  margin-top: 6px;
+  text-align: right;
+  color: #94a3b8;
+  font-size: 0.68rem;
 }
 
 .dpad-button {
