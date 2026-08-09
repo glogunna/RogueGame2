@@ -1,0 +1,1 @@
+- [Character animation assets](character-animation-assets.md) — sprite sequences are public runtime assets; preload numbered frames and advance them from the movement loop.

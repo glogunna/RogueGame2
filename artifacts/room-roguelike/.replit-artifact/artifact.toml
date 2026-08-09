@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Room Roguelike"
+description = "A compact browser roguelike with a single room, responsive character movement, camera follow, and mobile touch controls."
+version = "1.0.0"
+id = "artifacts/room-roguelike"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18155
+
+[services.development]
+run = "pnpm --filter @workspace/room-roguelike run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/room-roguelike", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/room-roguelike/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18155"
+BASE_PATH = "/"
